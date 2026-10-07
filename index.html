@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>JS Arena</title>
+  <!-- Fonts are self-hosted so the app works fully offline (no CDN). -->
+  <link rel="stylesheet" href="./src/styles/fonts.css">
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+  <link rel="stylesheet" href="./src/styles/screens.css">
+  <script>
+    // Sets the theme before first paint. Mirrors src/app/theme.js.
+    try {
+      var saved = JSON.parse(localStorage.getItem("jsarena.v1") || "null");
+      var theme = saved && saved.settings ? saved.settings.theme : "dark";
+      if (theme === "system") {
+        theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      }
+      if (theme !== "light" && theme !== "dark") theme = "dark";
+      document.documentElement.dataset.theme = theme;
+    } catch (error) {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+</head>
+<body class="arena">
+  <div id="app">
+    <p class="boot" id="boot" role="status">JS Arena লোড হচ্ছে…</p>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

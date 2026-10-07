@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>JS Arena sandbox</title>
+  </head>
+  <body>
+    <!--
+      This document runs learner code. It is loaded inside an iframe with
+      sandbox="allow-scripts" and WITHOUT allow-same-origin, so it executes in a
+      unique opaque origin with no access to the parent's DOM, storage, or state.
+      It never imports from the app origin; everything it needs is inline. User
+      code itself runs one level deeper, inside a Worker, so a hang can be killed
+      by terminating the worker.
+    -->
+    <script>
+      // Source for the Worker that actually evaluates learner code. Dangerous
+      // globals are removed first, then user code runs with a small, explicit
+      // set of safe globals shadowing anything else.
+      var WORKER_SRC = [
+        "self.fetch = undefined;",
+        "self.XMLHttpRequest = undefined;",
+        "self.WebSocket = undefined;",
+        "self.importScripts = undefined;",
+        "self.EventSource = undefined;",
+        "try { self.indexedDB = undefined; } catch (e) {}",
+        "function fmt(v) {",
+        "  if (typeof v === 'string') return v;",
+        "  if (v === undefined) return 'undefined';",
+        "  if (typeof v === 'function') return '[Function]';",
+        "  try { return JSON.stringify(v); } catch (e) { return String(v); }",
+        "}",
+        "var __logCount = 0;",
+        "var __LOG_CAP = 1000;",
+        "var __truncLabel = '[output truncated]';",
+        "function makeConsole(level) {",
+        "  return function () {",
+        "    if (__logCount > __LOG_CAP) return;",
+        "    if (__logCount === __LOG_CAP) {",
+        "      __logCount++;",
+        "      self.postMessage({ kind: 'console', level: 'warn', args: [__truncLabel] });",
+        "      return;",
+        "    }",
+        "    __logCount++;",
+        "    var args = Array.prototype.slice.call(arguments).map(fmt);",
+        "    self.postMessage({ kind: 'console', level: level, args: args });",
+        "  };",
+        "}",
+        "self.onmessage = function (e) {",
+        "  var source = (e.data && e.data.source) || '';",
+        "  if (e.data && e.data.truncatedLabel) __truncLabel = e.data.truncatedLabel;",
+        "  var console = { log: makeConsole('log'), info: makeConsole('info'),",
+        "    warn: makeConsole('warn'), error: makeConsole('error'), debug: makeConsole('log') };",
+        "  try {",
+        "    var fn = new Function('console', 'JSON', 'Math', 'Date', 'Promise',",
+        "      'queueMicrotask', 'setTimeout', 'clearTimeout',",
+        "      'indexedDB', 'fetch', 'XMLHttpRequest', 'WebSocket', 'importScripts', 'EventSource',",
+        "      source);",
+        "    fn(console, JSON, Math, Date, Promise, queueMicrotask, setTimeout, clearTimeout,",
+        "      undefined, undefined, undefined, undefined, undefined, undefined);",
+        "    Promise.resolve().then(function () { self.postMessage({ kind: 'result' }); });",
+        "  } catch (err) {",
+        "    self.postMessage({ kind: 'error',",
+        "      message: String((err && err.message) || err),",
+        "      stack: String((err && err.stack) || '') });",
+        "  }",
+        "};",
+      ].join("\n");
+
+      window.addEventListener("message", function (event) {
+        var data = event.data || {};
+        if (data.type !== "run") return;
+        var id = data.id;
+        var target = event.source || window.parent;
+        var worker = null;
+        var timer = null;
+
+        function reply(msg) {
+          msg.id = id;
+          target.postMessage(msg, "*");
+        }
+        function cleanup() {
+          if (timer) { clearTimeout(timer); timer = null; }
+          if (worker) { worker.terminate(); worker = null; }
+        }
+
+        try {
+          var blob = new Blob([WORKER_SRC], { type: "text/javascript" });
+          worker = new Worker(URL.createObjectURL(blob));
+        } catch (e) {
+          reply({ type: "error", message: "Could not start the sandbox worker.", stack: "" });
+          return;
+        }
+
+        worker.onmessage = function (e) {
+          var m = e.data || {};
+          if (m.kind === "console") reply({ type: "console", level: m.level, args: m.args });
+          else if (m.kind === "result") { reply({ type: "result" }); cleanup(); }
+          else if (m.kind === "error") { reply({ type: "error", message: m.message, stack: m.stack }); cleanup(); }
+        };
+        worker.onerror = function (err) {
+          reply({ type: "error", message: (err && err.message) || "Runtime error", stack: "" });
+          cleanup();
+        };
+
+        var timeoutMs = Math.min(Math.max(Number(data.timeoutMs) || 1000, 1), 3000);
+        timer = setTimeout(function () {
+          reply({ type: "timeout" });
+          cleanup();
+        }, timeoutMs);
+
+        worker.postMessage({ source: data.source, truncatedLabel: data.truncatedLabel });
+      });
+    </script>
+  </body>
+</html>

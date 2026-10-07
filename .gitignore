@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Generated web build (produced by `npm run build:web`)
+www/
+
+# Generated web copy inside the Android project (produced by `cap sync`)
+android/app/src/main/assets/public/
+
+# Logs
+*.log
+npm-debug.log*
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Temporary / QA artifacts
+tmp/
+temp/
+
+# iOS build artifacts not covered by ios/.gitignore
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Note: native icons/splash under android/.../res and ios/.../Assets.xcassets
+# are generated app assets and ARE tracked on purpose. Build outputs, Gradle
+# caches, Pods, local.properties and the iOS web copy are ignored by the
+# per-project .gitignore files inside android/ and ios/.

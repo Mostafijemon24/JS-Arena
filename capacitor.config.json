@@ -1,0 +1,33 @@
+{
+  "appId": "com.jsarena.app",
+  "appName": "JS Arena",
+  "webDir": "www",
+  "backgroundColor": "#0a0b0e",
+  "android": {
+    "backgroundColor": "#0a0b0e"
+  },
+  "ios": {
+    "backgroundColor": "#0a0b0e",
+    "contentInset": "always"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 500,
+      "launchAutoHide": true,
+      "backgroundColor": "#0a0b0e",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": false
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "DARK",
+      "backgroundColor": "#0a0b0e"
+    },
+    "Keyboard": {
+      "resize": "native",
+      "resizeOnFullScreen": true
+    }
+  }
+}
