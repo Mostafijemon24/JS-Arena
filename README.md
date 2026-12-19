@@ -1,6 +1,35 @@
-# ⚡ JS Arena
+<p align="center">
+  <img src=".github/assets/banner.svg" alt="JS Arena — Learn JavaScript. Practise it. Debug it. Master it — in Bangla first." width="100%">
+</p>
 
-### Learn JavaScript. Practice it. Debug it. Master it.
+<h1 align="center">JS Arena</h1>
+
+<p align="center">
+  <b>Learn JavaScript. Practise it. Debug it. Master it — in Bangla first.</b>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/tests-196%20passing-brightgreen" alt="196 tests passing">
+  <img src="https://img.shields.io/badge/JavaScript-vanilla-F7DF1E?logo=javascript&logoColor=black" alt="Vanilla JavaScript">
+  <img src="https://img.shields.io/badge/Capacitor-8-119EFF?logo=capacitor&logoColor=white" alt="Capacitor 8">
+  <img src="https://img.shields.io/badge/platforms-Android%20%C2%B7%20iOS%20%C2%B7%20Web-3DDC84" alt="Android and iOS">
+  <img src="https://img.shields.io/badge/language-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%2B%20English-006A4E" alt="Bangla first">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-proprietary-red" alt="Proprietary licence"></a>
+</p>
+
+<p align="center">
+  <a href="#-learn">Learn</a> ·
+  <a href="#-code-playground">Code Playground</a> ·
+  <a href="#-debug-lab">Debug Lab</a> ·
+  <a href="#-projects">Projects</a> ·
+  <a href="#-interview-mode">Interview Mode</a>
+</p>
+
+<p align="center">
+  <img src=".github/assets/screenshot-onboarding.png" alt="JS Arena onboarding on a phone, in Bangla" width="300">
+</p>
+
+---
 
 **JS Arena** is a Bangla-first, interactive JavaScript learning platform designed to make programming easier to understand, practice, and master.
 
@@ -559,3 +588,20 @@ And then—
 ### 🏆 Master.
 
 **Welcome to JS Arena.**
+
+---
+
+<div align="center">
+
+### Author
+
+**Md Mostafijur Rahman (Mostafij Emon)**<br>
+Lead Website Designer &amp; full-stack developer · Dhaka, Bangladesh
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-mostafijemon.com-0D152C?style=flat-square)](https://mostafijemon.com)
+[![GitHub](https://img.shields.io/badge/GitHub-Mostafijemon24-181717?style=flat-square&logo=github)](https://github.com/Mostafijemon24)
+[![Email](https://img.shields.io/badge/Email-hello%40mostafijemon.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:hello@mostafijemon.com)
+
+If this project is useful to you, please give it a ⭐. It helps other people find it.
+
+</div>
