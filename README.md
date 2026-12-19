@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="JS Arena — Learn JavaScript. Practise it. Debug it. Master it — in Bangla first." width="100%">
+  <img src=".github/assets/banner.jpg" alt="JS Arena — Learn JavaScript. Practise it. Debug it. Master it — in Bangla first." width="100%">
 </p>
 
 <h1 align="center">JS Arena</h1>
